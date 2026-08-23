@@ -1,5 +1,6 @@
 const fs = require('fs')
 const path = require('path');
+const { fetchCountries } = require('./countries-services')
 
 const CONTENT_TYPE_HEADER = "Content-Type";
 
@@ -9,6 +10,21 @@ function handleRequest(req, res) {
         filePath = './index.html'
     } else if (filePath.startsWith('./details.html')) {
         filePath = './details.html'
+    } else if (filePath === './countries') {
+        fetchCountries().then(countries => {
+            if (!countries) {
+                res.writeHead(500, {CONTENT_TYPE_HEADER: "text/plain"})
+                res.end("Response data is null")
+            } else {
+                res.writeHead(200, {CONTENT_TYPE_HEADER: "application/json"})
+                res.end(JSON.stringify(countries))
+            }
+        }).catch(error => {
+            console.error("Countries REST API Error:", error)
+            res.writeHead(500, {CONTENT_TYPE_HEADER: "text/plain"})
+            res.end("Failed to fetch data")
+        })
+        return
     }
     const extension =  path.extname(filePath)
     if (extension) {
