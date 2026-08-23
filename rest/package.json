@@ -1,0 +1,14 @@
+{
+  "name": "rest",
+  "version": "1.0.0",
+  "scripts": {
+    "start": "nodemon server.js -e ejs,js,css,html,jpg,png,scss",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "author": "Viktor Kalashnykov",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "json-server": "^1.0.0-beta.15"
+  }
+}
