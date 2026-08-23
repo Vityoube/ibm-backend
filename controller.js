@@ -13,15 +13,15 @@ function handleRequest(req, res) {
     } else if (filePath === './countries') {
         fetchCountries().then(countries => {
             if (!countries) {
-                res.writeHead(500, {CONTENT_TYPE_HEADER: "text/plain"})
+                res.writeHead(500, {[CONTENT_TYPE_HEADER]: "text/plain"})
                 res.end("Response data is null")
             } else {
-                res.writeHead(200, {CONTENT_TYPE_HEADER: "application/json"})
+                res.writeHead(200, {[CONTENT_TYPE_HEADER]: "application/json"})
                 res.end(JSON.stringify(countries))
             }
         }).catch(error => {
             console.error("Countries REST API Error:", error)
-            res.writeHead(500, {CONTENT_TYPE_HEADER: "text/plain"})
+            res.writeHead(500, {[CONTENT_TYPE_HEADER]: "text/plain"})
             res.end("Failed to fetch data")
         })
         return
@@ -31,7 +31,7 @@ function handleRequest(req, res) {
         readAndServe(filePath, extension, res)
     } else {
         console.error("Unknown extension " + extension)
-        res.writeHead(500, {CONTENT_TYPE_HEADER: "text/plain"});
+        res.writeHead(500, {[CONTENT_TYPE_HEADER]: "text/plain"});
         res.end(`Unknown extension: '${extension}'`);
     }
 }
@@ -58,18 +58,18 @@ function readAndServe(filePath, extension, res) {
     filePath = decodeURIComponent(filePath)
 
     if (!fs.existsSync(filePath)) {
-        res.writeHead(404, {CONTENT_TYPE_HEADER: "text/plain"});
+        res.writeHead(404, {[CONTENT_TYPE_HEADER]: "text/plain"});
         res.end("File not found");
     }
 
     fs.readFile(filePath, function (error, content) {
         if (error) {
             console.error(`Server Error: ${error}`);
-            res.writeHead(500, {CONTENT_TYPE_HEADER: "text/plain"});
+            res.writeHead(500, {[CONTENT_TYPE_HEADER]: "text/plain"});
             res.end("Server error: " + error.code);
         } else {
             let contentType = getContentType(extension);
-            res.writeHead(200, {CONTENT_TYPE_HEADER: contentType});
+            res.writeHead(200, {[CONTENT_TYPE_HEADER]: contentType});
             res.end(content, "utf-8");
         }
     });

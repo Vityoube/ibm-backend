@@ -1,6 +1,11 @@
 function initializeCountries() {
-    initializeRegionSelect()
-    populateCountryCards()
+    fetch("/countries")
+        .then(response => response.json())
+        .then(function(data){
+            countriesData = data
+            initializeRegionSelect()
+            populateCountryCards()
+        })
 }
 
 function initializeRegionSelect() {
@@ -64,7 +69,7 @@ function populateCountryCards() {
 
 function showMore() {
     countriesLength = Math.min(countriesLength + 10, countriesData.length)
-    populateCountryCards(undefined, undefined, undefined)
+    populateCountryCards()
 }
 
 function filterByCountryName(countries) {
@@ -91,11 +96,12 @@ function filterByPopulation(countries) {
     return countries
 }
 
-function getFormattedNames(names) {
-    if (names) {
-        return names.map(name => name.name)?.join(',')
-    }
-    return ''
+function getFormattedCurrencies(currencies) {
+    return currencies?.map(currency => currency.name)?.join(', ') ?? ''
+}
+
+function getFormattedLanguages(languages) {
+    return languages?.map(language => language.name)?.join(', ') ?? ''
 }
 
 function countryCardHandler(country) {
@@ -113,9 +119,9 @@ function countryCardHandler(country) {
             "&capital=" +
             encodeURIComponent(country.capital) +
             "&currencies=" +
-            encodeURIComponent(getFormattedNames(country.currencies)) +
+            encodeURIComponent(getFormattedCurrencies(country.currencies)) +
             "&languages=" +
-            encodeURIComponent(getFormattedNames(country.languages));
+            encodeURIComponent(getFormattedLanguages(country.languages));
         window.location.href = queryString;
     }
 
@@ -133,6 +139,6 @@ function handleShowMoreButton() {
     }
 }
 
-
+var countriesData = []
 var countriesLength = 12
 document.addEventListener('DOMContentLoaded', initializeCountries)
