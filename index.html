@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Country Explorer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+    <h1>Country Explorer</h1>
+</header>
+<main>
+    <section id="filter">
+        <form class="filterForm">
+            <div class="filterField">
+                <label for="countryNameInput">Search by Country Name:</label>
+                <input id="countryNameInput" type="text" placeholder="Enter Country Name" oninput="populateCountryCards();"/>
+            </div>
+            <div class="filterField">
+                <label for="regionSelect">Select Region:</label>
+                <select id="regionSelect" onchange="populateCountryCards();">
+                    <option id="allRegions" value="allRegions" selected>All Regions</option>
+                </select>
+            </div>
+            <div class="filterField">
+                <label for="populationInput">Search by Population:</label>
+                <input type="number" min="0" max="1500000000" value="0" id="populationInput" placeholder="Enter Population" oninput="populateCountryCards();"/>
+            </div>
+        </form>
+    </section>
+    <section id="countries">
+        <div id="country-cards-container"></div>
+        <button id="showMoreButton" onclick="showMore()" class="button">Show More</button>
+    </section>
+</main>
+ <script src="data.js"></script>
+ <script src="script.js"></script>
+</body>
+</html>
