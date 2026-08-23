@@ -1,0 +1,20 @@
+{
+  "name": "ibm-backend",
+  "version": "1.0.0",
+  "description": "Backend application for IBM Skills Build course",
+  "main": "server.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "nodemon server.js -e ejs,js,css,html,jpg,png,scss"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Vityoube/ibm-backend.git"
+  },
+  "author": "Viktor Kalashnykov",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/Vityoube/ibm-backend/issues"
+  },
+  "homepage": "https://github.com/Vityoube/ibm-backend#readme"
+}
